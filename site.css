@@ -165,6 +165,8 @@ h2 { font-size: var(--t-h2); line-height: 1.02; }
 .cat-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px; padding-bottom: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
 .section-num { font: 500 14px/1 var(--font-mono); color: var(--accent); }
 .cat-head h3 { font-size: clamp(28px, 1.6vw + 14px, 40px); line-height: 1.1; }
+.cat-page-link { display: inline-flex; align-items: center; min-height: 44px; font: 500 14px/1 var(--font-text); color: var(--accent); text-decoration: none; white-space: nowrap; }
+.cat-page-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .section-count { margin-inline-start: auto; font: 500 13px/1 var(--font-mono); color: var(--muted); white-space: nowrap; }
 .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
 .card { position: relative; display: flex; flex-direction: column; background: var(--surface); border-radius: var(--r-lg); overflow: hidden; cursor: pointer; transition: transform .25s var(--ease); }
@@ -204,6 +206,11 @@ h2 { font-size: var(--t-h2); line-height: 1.02; }
 .footer__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .footer__col a, .footer__col button { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; font: 400 16px/1 var(--font-text); color: var(--ink); }
 .footer__col a:hover, .footer__col button:hover { color: var(--accent); }
+.footer__cats { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+.footer__cats h3 { font: 500 13px/1 var(--font-text); color: var(--muted); margin-bottom: 8px; letter-spacing: 0; }
+.footer__cats ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 28px; }
+.footer__cats a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; color: var(--ink); font-size: 16px; }
+.footer__cats a:hover, .footer__cats a[aria-current="page"] { color: var(--accent); }
 .footer__legal { margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 14px; color: var(--muted); }
 .footer__legal p { margin: 0; max-width: 72ch; }
 

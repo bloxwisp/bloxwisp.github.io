@@ -1,0 +1,113 @@
+{
+  "_note": "Copy for the category pages (games/<slug>/). Facts only from the game list in index.html. Built by tools/build-categories.mjs.",
+  "pvp": {
+    "slug": "pvp",
+    "name": "PvP and combat",
+    "noun": "PvP and combat games",
+    "h1": "The best Roblox PvP and combat games",
+    "title": "Best Roblox PvP & Combat Games",
+    "lead": "From one-on-one duels in Rivals to trench warfare in ENTRENCHED. Every game here was played before it went on the list.",
+    "chooseTitle": "Pick by who you play with",
+    "choose": "Each card says how many people the game is built for. A 1v1 game like Untitled Boxing Game is about reading one opponent, and squad shooters such as Phantom Forces reward a team that talks. Got five minutes? A round of Blade Ball lasts seconds."
+  },
+  "horror": {
+    "slug": "horror",
+    "name": "Horror",
+    "noun": "horror games",
+    "h1": "The best Roblox horror games",
+    "title": "Best Roblox Horror Games",
+    "lead": "Doors, Pressure, 99 Nights in the Forest and the rest of the horror worth your evening. Every game here was played before it went on the list.",
+    "chooseTitle": "Scared alone or with friends",
+    "choose": "Most of these can be played with friends, and the label on each card says how many. Doors takes up to four players, which makes every new door a shared gamble. Pressure asks for planning as much as nerve, because your air runs out."
+  },
+  "rpg": {
+    "slug": "adventure-rpg",
+    "name": "Adventure and RPG",
+    "noun": "adventure and RPG games",
+    "h1": "The best Roblox adventure and RPG games",
+    "title": "Best Roblox Adventure & RPG Games",
+    "lead": "Long games with a world to explore, from the Souls-like Deepwoken to the turn-based Block Tales. Every game here was played before it went on the list.",
+    "chooseTitle": "How much time you have",
+    "choose": "Some of these ask for weeks. Deepwoken can take everything from you when you die, so start there only if that sounds fun. For a session with friends, Dead Rails puts your crew on one train across the desert."
+  },
+  "strategy": {
+    "slug": "tower-defense",
+    "name": "Tower defense and strategy",
+    "noun": "tower defense and strategy games",
+    "h1": "The best Roblox tower defense and strategy games",
+    "title": "Best Roblox Tower Defense & Strategy Games",
+    "lead": "Place towers, hold the path and plan the next wave. Every game here was played before it went on the list.",
+    "chooseTitle": "Where to start",
+    "choose": "Tower Defense Simulator is the easiest way in, with co-op for up to four players. When it starts to feel easy, Tower Defense X has tougher waves and a tighter economy, and on high difficulties your team has to coordinate."
+  },
+  "open": {
+    "slug": "open-world",
+    "name": "Open world and social",
+    "noun": "open world and roleplay games",
+    "h1": "The best Roblox open world and roleplay games",
+    "title": "Best Roblox Open World & Roleplay Games",
+    "lead": "Cities, houses and servers full of people, from Welcome to Bloxburg to Jailbreak. Every game here was played before it went on the list.",
+    "chooseTitle": "Build a life or start a chase",
+    "choose": "These games are made for hanging out, so most are better with friends. Bloxburg is about building a house and living in it. Jailbreak splits the server into cops and robbers across one big city."
+  },
+  "sim": {
+    "slug": "simulator",
+    "name": "Simulators",
+    "noun": "simulators",
+    "h1": "Roblox simulator games worth playing",
+    "title": "Roblox Simulator Games Worth Playing",
+    "lead": "Ten simulators that give you more to do than click. Every game here was played before it went on the list.",
+    "chooseTitle": "Why only ten",
+    "choose": "Roblox has thousands of simulators, and most are the same clicking loop with a new skin. The ones here add something on top. Bee Swarm Simulator has quests, bosses and co-op, and Needle in a Haystack turns a search into a test of patience."
+  },
+  "sports": {
+    "slug": "sports-racing",
+    "name": "Sports and racing",
+    "noun": "sports and racing games",
+    "h1": "The best Roblox sports and racing games",
+    "title": "Best Roblox Sports & Racing Games",
+    "lead": "Football, basketball, volleyball and cars, from Volleyball Legends to Speed Run 4. Every game here was played before it went on the list.",
+    "chooseTitle": "Team sport or time trial",
+    "choose": "Half of these are team games, so bring friends or join a squad. Volleyball Legends has a ranked ladder and real timing. To race only against your own best time, Speed Run 4 is dozens of levels built around movement."
+  },
+  "obby": {
+    "slug": "obby",
+    "name": "Obby and parkour",
+    "noun": "obby and parkour games",
+    "h1": "The best Roblox obby and parkour games",
+    "title": "Best Roblox Obby & Parkour Games",
+    "lead": "Towers, chases and jumps, from Tower of Hell to Flee the Facility. Every game here was played before it went on the list.",
+    "chooseTitle": "Solo climb or group chaos",
+    "choose": "Tower of Hell is built again at random, and one mistake sends you back to the bottom. Flee the Facility is a round game where survivors hack computers and one player, the Beast, hunts them."
+  },
+  "tycoon": {
+    "slug": "tycoon",
+    "name": "Tycoon and building",
+    "noun": "tycoon and building games",
+    "h1": "The best Roblox tycoon and building games",
+    "title": "Best Roblox Tycoon & Building Games",
+    "lead": "Build a theme park, a lumber business or a factory and watch it grow. Every game here was played before it went on the list.",
+    "chooseTitle": "Pick what you want to build",
+    "choose": "Theme Park Tycoon 2 has real ride design tools, so you can build your own coasters. Lumber Tycoon 2 runs on trading with other players. Most of the list works solo, and the label says which games are better with friends."
+  },
+  "puzzle": {
+    "slug": "puzzle-escape",
+    "name": "Puzzle and escape",
+    "noun": "puzzle and escape games",
+    "h1": "The best Roblox puzzle and escape games",
+    "title": "Best Roblox Puzzle & Escape Games",
+    "lead": "Escape rooms, hunts and brain teasers, from Identity Fraud to Teamwork Puzzles 2. Every game here was played before it went on the list.",
+    "chooseTitle": "Think alone or talk it out",
+    "choose": "Identity Fraud is part puzzle and part horror, in a house whose layout changes. Teamwork Puzzles 2 needs two or more players acting at once, and most of its puzzles go faster when you talk."
+  },
+  "music": {
+    "slug": "music-rhythm",
+    "name": "Music and rhythm",
+    "noun": "music and rhythm games",
+    "h1": "The best Roblox music and rhythm games",
+    "title": "Best Roblox Music & Rhythm Games",
+    "lead": "Hit the notes, from Funky Friday battles to Robeats! charts. Every game here was played before it went on the list.",
+    "chooseTitle": "Battle or practise",
+    "choose": "Funky Friday is a one-on-one battle where two players trade charts over a track. In Robeats! you play the same chart against up to three others, across hundreds of songs."
+  }
+}

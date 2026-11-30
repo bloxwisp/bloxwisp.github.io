@@ -48,6 +48,36 @@
 .doc__code { margin: 0 0 8px; font: 600 clamp(96px, 16vw, 240px)/.85 var(--font-display); font-stretch: 115%; letter-spacing: -.04em; color: var(--accent); }
 .doc--404 .btn-row { margin-top: 40px; }
 
+/* ---------- category pages (games/<slug>/) ---------- */
+.hero--cat .crumbs { margin-bottom: 20px; }
+.hero--cat h1 { font-size: var(--t-h1); }
+.hero--cat .wall-tile { cursor: default; }
+.cat-choose { align-items: start; margin-bottom: 0; }
+.cat-choose h2 { max-width: 14ch; }
+.cat-choose p { font-size: var(--t-lead); color: var(--ink); max-width: 52ch; }
+.cat-list { min-height: 0; }
+.cat-list .proof { margin: 48px 0 96px; }
+.cat-title { margin: 0; font: var(--display-weight) clamp(28px, 1.6vw + 14px, 40px)/1.1 var(--font-display); font-stretch: var(--display-stretch); letter-spacing: var(--display-tracking); }
+a.card { text-decoration: none; color: var(--ink); }
+.card-play { margin-inline-start: auto; font: 500 12px/1 var(--font-mono); color: var(--muted); transition: color .2s; }
+@media (hover: hover) and (pointer: fine) { a.card:hover .card-play { color: var(--accent); } }
+.cat-more__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.cat-more .menu-card b { font-size: 20px; }
+@media (hover: hover) and (pointer: fine) { .cat-more .menu-card { transition: transform .25s var(--ease); } .cat-more .menu-card:hover { transform: translateY(-2px); } }
+
+@media (max-width: 900px) {
+  .hero--cat .hero__bg { height: 30svh; }
+  .hero--cat .hero__box { margin-top: 30svh; }
+  .hero--cat .wall-pause { top: calc(var(--nav) + 30svh - 56px); }
+  .hero--cat .crumbs { margin-bottom: 12px; }
+}
+@media (max-width: 1100px) { .cat-more__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .cat-more__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  .cat-more .menu-card b { font-size: 17px; }
+  .card-play { display: none; }
+}
+
 @media (max-width: 900px) {
   .doc { padding: calc(var(--nav) + 48px) 0 72px; }
   .doc__head { padding-bottom: 36px; }

@@ -56,7 +56,7 @@
 </script>
 <script src="a11y.js" data-lang="en" data-statement="accessibility.html"></script>
 <link href="type/fonts.css" rel="stylesheet">
-<link href="site.css?v=2026112502" rel="stylesheet">
+<link href="site.css?v=2026113002" rel="stylesheet">
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <script type="module" src="kit/moments/moments.js"></script>
 </head>
@@ -333,6 +333,10 @@
       <div class="footer__col"><h3>BloxWisp</h3><ul><li><a href="#rules" data-i18n-all="navRules">How we pick</a></li><li><a href="#faq" data-i18n-all="navFaq">FAQ</a></li></ul></div>
       <div class="footer__col"><h3 data-i18n="navLegal">Legal</h3><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="accessibility.html">Accessibility</a></li></ul></div>
     </div>
+    <nav class="footer__cats" aria-label="Best games by category">
+      <h3>Best games by category</h3>
+      <ul><li><a href="/games/pvp/">PvP and combat</a></li><li><a href="/games/horror/">Horror</a></li><li><a href="/games/adventure-rpg/">Adventure and RPG</a></li><li><a href="/games/tower-defense/">Tower defense and strategy</a></li><li><a href="/games/open-world/">Open world and social</a></li><li><a href="/games/simulator/">Simulators</a></li><li><a href="/games/sports-racing/">Sports and racing</a></li><li><a href="/games/obby/">Obby and parkour</a></li><li><a href="/games/tycoon/">Tycoon and building</a></li><li><a href="/games/puzzle-escape/">Puzzle and escape</a></li><li><a href="/games/music-rhythm/">Music and rhythm</a></li></ul>
+    </nav>
     <div class="footer__legal">
       <span>© 2026 BloxWisp</span>
       <p>BloxWisp is an independent fan list. It is not affiliated with or endorsed by Roblox Corporation. Game names and images belong to their creators.</p>
@@ -2615,6 +2619,8 @@ function renderStats(){
 
 /* ---------- RENDER: SECTIONS ---------- */
 const sectionsEl = document.getElementById('sections');
+/* category landing pages (built by tools/build-pages.mjs) */
+const CAT_PAGES = {pvp:'pvp', horror:'horror', rpg:'adventure-rpg', strategy:'tower-defense', open:'open-world', sim:'simulator', sports:'sports-racing', obby:'obby', tycoon:'tycoon', puzzle:'puzzle-escape', music:'music-rhythm'};
 function renderSections(){
   const t = I18N[CURRENT_LANG];
   sectionsEl.innerHTML = '';
@@ -2629,6 +2635,7 @@ function renderSections(){
         <span class="section-num">${String(si + 1).padStart(2, '0')}</span>
         <h3 class="cat-title">${label}</h3>
         <span class="section-count mono">${sec.games.length} ${t.games}</span>
+        ${CAT_PAGES[sec.cat] ? `<a class="cat-page-link" href="/games/${CAT_PAGES[sec.cat]}/">${({he:'לעמוד הקטגוריה', es:'Ver la página', fr:'Voir la page', pt:'Ver a página', de:'Zur Seite'})[CURRENT_LANG] || 'See the page'} →</a>` : ''}
       </div>
       <div class="grid">
         ${sec.games.map((g,gi)=>`
