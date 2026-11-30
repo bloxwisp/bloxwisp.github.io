@@ -5,51 +5,109 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy — BloxWisp</title>
 <meta name="description" content="What the BloxWisp site does and does not do with your data.">
+<link rel="canonical" href="https://bloxwisp.github.io/privacy.html">
 <link rel="icon" href="favicon.ico" sizes="48x48 96x96">
 <link rel="icon" type="image/svg+xml" href="images/logo-mark.svg">
-<meta name="theme-color" content="#121116">
-<link href="fonts/fonts.css" rel="stylesheet">
-<link href="page.css" rel="stylesheet">
+<meta name="theme-color" content="#18191b">
+<link href="type/fonts.css" rel="stylesheet">
+<link href="site.css?v=2026112502" rel="stylesheet">
+<link href="page.css?v=2026113001" rel="stylesheet">
 <script src="a11y.js" data-lang="en" data-statement="accessibility.html"></script>
 </head>
-<body>
-<header class="top"><div class="in"><a class="logo" href="./"><img src="images/logo-mark.svg" alt="" width="34" height="34"><b>Blox<span>Wisp</span></b></a><a href="./">All games →</a></div></header>
-<main id="main">  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li aria-current="page">Privacy</li></ol></nav>
-  <h1>Privacy</h1>
-  <p class="meta">Last updated: 25 November 2026</p>
-  <p>BloxWisp is a list of Roblox games. This page says exactly what the site does with data, in plain words.</p>
-
-  <h2>What the site does not do</h2>
-  <ul>
-    <li>No accounts, no sign-up, no email list.</li>
-    <li>No ads, no analytics, no tracking pixels (no Google Analytics, no Facebook pixel, nothing similar).</li>
-    <li>No cookies.</li>
-    <li>The fonts, scripts and game icons are served from this site itself, not from outside services.</li>
-  </ul>
-
-  <h2>What is stored in your own browser</h2>
-  <p>The site uses your browser's local storage (it never leaves your device) for:</p>
-  <ul>
-    <li>your language choice;</li>
-    <li>your accessibility settings, if you change them;</li>
-    <li>a cache of game descriptions translated into your language, and of game images and IDs looked up from Roblox, so they do not have to be fetched again.</li>
-  </ul>
-  <p>You can clear all of it by deleting this site's data in your browser settings.</p>
-
-  <h2>When the site talks to other services</h2>
-  <ul>
-    <li><strong>Translation.</strong> In English nothing is sent. If you pick another language, the English game descriptions (only the description text, nothing about you) are sent to a translation service (Google Translate, with MyMemory as a backup) so they can be shown in your language. Like any web request, this reveals your IP address to that service.</li>
-    <li><strong>Roblox images.</strong> If a game's icon is not stored on this site, the page asks Roblox for it through the public proxy allorigins.win. Again only the game's name or ID is sent.</li>
-    <li><strong>Hosting.</strong> The site is hosted on GitHub Pages. GitHub may keep standard server logs (such as IP addresses) as described in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</li>
-    <li><strong>Links out.</strong> Play buttons open the game's page on roblox.com. From there, Roblox's own privacy policy applies.</li>
-  </ul>
-
-  <h2>Children</h2>
-  <p>The site does not ask anyone for personal information, so it collects none from children either.</p>
-
-  <h2>Changes</h2>
-  <p>If the site starts doing something new with data, this page will be updated first, with a new date at the top.</p>
+<body class="doc-page">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="logo" href="./" aria-label="BloxWisp, home">
+      <img class="logo-mark" src="images/logo-mark.svg" alt="" width="34" height="34">
+      <span class="logo-name">Blox<span>Wisp</span></span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#games">Games</a></div>
+      <div class="nav__item"><a class="nav__link" href="#picks">Start here</a></div>
+      <div class="nav__item"><a class="nav__link" href="#rules">How we pick</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">FAQ</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#games">Browse the list →</a>
+      <a class="btn btn--secondary nav__back" href="#games">All games</a>
+    </div>
+  </div>
+</header>
+<main id="main" class="doc">
+  <div class="wrap">
+    <div class="doc__head">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li aria-current="page">Privacy</li></ol></nav>
+      <h1>Privacy</h1>
+      <p class="doc__lead">BloxWisp is a list of Roblox games. This page says exactly what the site does with data, in plain words.</p>
+      <p class="doc__meta">Last updated <time datetime="2026-11-25">25 November 2026</time></p>
+    </div>
+    <div class="doc__body">
+      <nav class="doc__toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#what-the-site-does-not-do"><span class="doc__n">01</span>What the site does not do</a></li>
+          <li><a href="#what-is-stored-in-your-own-browser"><span class="doc__n">02</span>What is stored in your own browser</a></li>
+          <li><a href="#when-the-site-talks-to-other-services"><span class="doc__n">03</span>When the site talks to other services</a></li>
+          <li><a href="#children"><span class="doc__n">04</span>Children</a></li>
+          <li><a href="#changes"><span class="doc__n">05</span>Changes</a></li>
+        </ol>
+      </nav>
+      <article class="doc__text">
+      <section class="doc__sec" id="what-the-site-does-not-do" aria-labelledby="what-the-site-does-not-do-h">
+        <h2 id="what-the-site-does-not-do-h"><span class="doc__n" aria-hidden="true">01</span>What the site does not do</h2>
+        <ul>
+        <li>No accounts, no sign-up, no email list.</li>
+        <li>No ads, no analytics, no tracking pixels (no Google Analytics, no Facebook pixel, nothing similar).</li>
+        <li>No cookies.</li>
+        <li>The fonts, scripts and game icons are served from this site itself, not from outside services.</li>
+        </ul>
+      </section>
+      <section class="doc__sec" id="what-is-stored-in-your-own-browser" aria-labelledby="what-is-stored-in-your-own-browser-h">
+        <h2 id="what-is-stored-in-your-own-browser-h"><span class="doc__n" aria-hidden="true">02</span>What is stored in your own browser</h2>
+        <p>The site uses your browser's local storage (it never leaves your device) for:</p>
+        <ul>
+        <li>your language choice;</li>
+        <li>your accessibility settings, if you change them;</li>
+        <li>a cache of game descriptions translated into your language, and of game images and IDs looked up from Roblox, so they do not have to be fetched again.</li>
+        </ul>
+        <p>You can clear all of it by deleting this site's data in your browser settings.</p>
+      </section>
+      <section class="doc__sec" id="when-the-site-talks-to-other-services" aria-labelledby="when-the-site-talks-to-other-services-h">
+        <h2 id="when-the-site-talks-to-other-services-h"><span class="doc__n" aria-hidden="true">03</span>When the site talks to other services</h2>
+        <ul>
+        <li><strong>Translation.</strong> In English nothing is sent. If you pick another language, the English game descriptions (only the description text, nothing about you) are sent to a translation service (Google Translate, with MyMemory as a backup) so they can be shown in your language. Like any web request, this reveals your IP address to that service.</li>
+        <li><strong>Roblox images.</strong> If a game's icon is not stored on this site, the page asks Roblox for it through the public proxy allorigins.win. Again only the game's name or ID is sent.</li>
+        <li><strong>Hosting.</strong> The site is hosted on GitHub Pages. GitHub may keep standard server logs (such as IP addresses) as described in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</li>
+        <li><strong>Links out.</strong> Play buttons open the game's page on roblox.com. From there, Roblox's own privacy policy applies.</li>
+        </ul>
+      </section>
+      <section class="doc__sec" id="children" aria-labelledby="children-h">
+        <h2 id="children-h"><span class="doc__n" aria-hidden="true">04</span>Children</h2>
+        <p>The site does not ask anyone for personal information, so it collects none from children either.</p>
+      </section>
+      <section class="doc__sec" id="changes" aria-labelledby="changes-h">
+        <h2 id="changes-h"><span class="doc__n" aria-hidden="true">05</span>Changes</h2>
+        <p>If the site starts doing something new with data, this page will be updated first, with a new date at the top.</p>
+      </section>
+      </article>
+    </div>
+  </div>
 </main>
-<footer><div class="in"><span>BloxWisp is an independent fan list, not affiliated with Roblox Corporation.</span><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="accessibility.html">Accessibility</a></div></footer>
+<footer class="closing closing--doc">
+  <div class="wrap">
+    <p class="close__word" aria-hidden="true">Blox<span>Wisp</span></p>
+    <div class="closing__links">
+      <div><p>BloxWisp is a hand-picked list of Roblox games, updated over time.</p></div>
+      <div class="footer__col"><h3>Games</h3><ul><li><a href="#picks">Start here</a></li><li><a href="#games">All</a></li></ul></div>
+      <div class="footer__col"><h3>BloxWisp</h3><ul><li><a href="#rules">How we pick</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div class="footer__col"><h3>Legal</h3><ul><li><a href="privacy.html" aria-current="page">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="accessibility.html">Accessibility</a></li></ul></div>
+    </div>
+    <div class="footer__legal">
+      <span>© 2026 BloxWisp</span>
+      <p>BloxWisp is an independent fan list. It is not affiliated with or endorsed by Roblox Corporation. Game names and images belong to their creators.</p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
