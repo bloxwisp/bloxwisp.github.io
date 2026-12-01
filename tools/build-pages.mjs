@@ -41,7 +41,7 @@ const UI = {
 };
 
 function head({ lang = 'en', title, desc, path, noindex = false, alt = null, extra = '', jsonld = null, gaming = false,
-                ogImage = 'images/og-image.png', ogAlt = 'BloxWisp: hand-picked Roblox games' }) {
+                ogImage = 'images/og/home.jpg', ogAlt = 'BloxWisp: skip the slop, play good Roblox games' }) {
   const url = SITE + path;
   const img = SITE + ogImage;
   return `<!DOCTYPE html>
