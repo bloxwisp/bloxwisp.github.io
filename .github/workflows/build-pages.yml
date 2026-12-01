@@ -25,6 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history, so the IndexNow step can see what this push changed
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -49,3 +51,14 @@ jobs:
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "Rebuild generated pages and sitemap"
           git push
+      - name: Tell IndexNow (Bing and others) which pages changed
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            echo "no previous commit to compare with, skipping"; exit 0
+          fi
+          changed=$(git diff --name-only "$BEFORE" HEAD -- '*.html')
+          [ -z "$changed" ] && { echo "no page changed"; exit 0; }
+          sleep 60   # give GitHub Pages a minute to publish the new version first
+          node tools/indexnow.mjs $changed || echo "IndexNow request failed (not blocking the build)"
