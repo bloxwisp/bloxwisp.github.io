@@ -5,7 +5,7 @@ const HE_DATE = { date: '2026-11-25', dateText: '25 בנובמבר 2026' };
 export const TEXT_PAGES = [
   {
     lang: 'en', file: 'privacy.html', title: 'Privacy', crumb: 'Privacy', ...EN_DATE,
-    desc: 'What the BloxWisp site does and does not do with your data.',
+    desc: 'What the BloxWisp site does with your data: no accounts, no ads, no tracking and no cookies. What stays in your browser and when other services are used.',
     lead: 'BloxWisp is a list of Roblox games. This page says exactly what the site does with data, in plain words.',
     sections: [
       { id: 'does-not', h: 'What the site does not do', html: `<ul>
@@ -33,7 +33,7 @@ export const TEXT_PAGES = [
   },
   {
     lang: 'en', file: 'terms.html', title: 'Terms of use', crumb: 'Terms', ...EN_DATE,
-    desc: 'Terms of use for the BloxWisp list of Roblox games.',
+    desc: 'Terms of use for BloxWisp, an independent hand-picked list of Roblox games. It is not affiliated with Roblox, and the games run under Roblox\'s own terms.',
     lead: 'The short rules for using the list. There is nothing to sign up for and nothing to buy here.',
     sections: [
       { id: 'what', h: 'What BloxWisp is', html: `<p>A hand-picked list of Roblox games with short descriptions. The picks and descriptions are opinions. Games change after they are listed, so a game may not match its description forever.</p>` },
@@ -45,7 +45,7 @@ export const TEXT_PAGES = [
   },
   {
     lang: 'en', file: 'accessibility.html', title: 'Accessibility', crumb: 'Accessibility', ...EN_DATE,
-    desc: 'Accessibility statement for the BloxWisp site.',
+    desc: 'The BloxWisp accessibility statement: keyboard use, screen readers, contrast, reduced motion and right-to-left layout, with known limits and how to report.',
     lead: 'The goal is that anyone can browse the list, including with a keyboard, a screen reader or larger text. The site aims for WCAG 2.1 level AA.',
     sections: [
       { id: 'does', h: 'What the site does', html: `<ul>
@@ -67,7 +67,7 @@ export const TEXT_PAGES = [
   /* ---------- Hebrew ---------- */
   {
     lang: 'he', file: 'privacy.html', title: 'פרטיות', crumb: 'פרטיות', ...HE_DATE,
-    desc: 'מה האתר BloxWisp עושה ומה הוא לא עושה עם המידע שלכם.',
+    desc: 'מה האתר BloxWisp עושה עם המידע שלכם: בלי חשבונות, בלי פרסומות, בלי מעקב ובלי עוגיות. מה נשמר בדפדפן שלכם ומתי האתר פונה לשירותים אחרים.',
     lead: 'BloxWisp היא רשימה של משחקי רובלוקס. בעמוד הזה כתוב בדיוק מה האתר עושה עם מידע, במילים פשוטות.',
     sections: [
       { id: 'does-not', h: 'מה האתר לא עושה', html: `<ul>
@@ -95,7 +95,7 @@ export const TEXT_PAGES = [
   },
   {
     lang: 'he', file: 'terms.html', title: 'תנאי שימוש', crumb: 'תנאי שימוש', ...HE_DATE,
-    desc: 'תנאי השימוש ברשימת משחקי הרובלוקס של BloxWisp.',
+    desc: 'תנאי השימוש ב-BloxWisp, רשימה עצמאית של משחקי רובלוקס שנבחרו ביד. האתר לא קשור לרובלוקס, והמשחקים פועלים לפי התנאים של רובלוקס עצמה.',
     lead: 'הכללים הקצרים לשימוש ברשימה. אין כאן הרשמה ואין מה לקנות.',
     sections: [
       { id: 'what', h: 'מה זה BloxWisp', html: `<p>רשימה של משחקי רובלוקס שנבחרו ביד, עם תיאורים קצרים. הבחירות והתיאורים הם דעה. משחקים משתנים אחרי שהם נכנסים לרשימה, ולכן משחק לא תמיד יתאים לתיאור שלו לנצח.</p>` },
@@ -107,7 +107,7 @@ export const TEXT_PAGES = [
   },
   {
     lang: 'he', file: 'accessibility.html', title: 'נגישות', crumb: 'נגישות', ...HE_DATE,
-    desc: 'הצהרת הנגישות של האתר BloxWisp.',
+    desc: 'הצהרת הנגישות של BloxWisp: שימוש במקלדת, קוראי מסך, ניגודיות, הפחתת תנועה ותצוגה מימין לשמאל, וגם מגבלות ידועות ואיך לדווח על בעיה בנגישות.',
     lead: 'המטרה היא שכל אחד יוכל לעבור על הרשימה, גם עם מקלדת, קורא מסך או טקסט מוגדל. האתר שואף לרמה AA של WCAG 2.1.',
     sections: [
       { id: 'does', h: 'מה האתר עושה', html: `<ul>

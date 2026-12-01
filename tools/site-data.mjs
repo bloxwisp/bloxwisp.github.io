@@ -25,5 +25,16 @@ export function loadSite() {
     const id = placeId(g);
     return id ? `https://www.roblox.com/games/${id}/` : `https://www.roblox.com/discover?Keyword=${encodeURIComponent(g.name)}`;
   };
-  return { DATA, slugify, iconFor: g => localIconUrl(slugify(g.name)), placeId, playUrl };
+  // UI strings (I18N + I18N_EXTRA merged, CATLABELS) and the FAQ, for the prerendered home page
+  const cut = (from, to) => { const a = html.indexOf(from), b = html.indexOf(to, a); if (a < 0 || b < 0) throw new Error('index.html layout changed: ' + from); return html.slice(a, b); };
+  const ctx2 = {};
+  vm.createContext(ctx2);
+  vm.runInContext(cut('const I18N = {', 'let CURRENT_LANG') + cut('const FAQ = {', 'function renderFaq') +
+    ';globalThis.__ui = { I18N, CATLABELS, FAQ };', ctx2);
+  const { I18N, CATLABELS, FAQ } = ctx2.__ui;
+  const iconFor = g => localIconUrl(slugify(g.name));
+  const thumbFor = g => iconFor(g) ? `images/t/${slugify(g.name)}.webp` : null;
+  // <img> src + srcset: the 320px copy, the 512px icon for sharp screens; prefix '/' on pages outside the root
+  const thumbAttrs = (g, sizes, pre = '') => iconFor(g) ? `src="${pre}${thumbFor(g)}" srcset="${pre}${thumbFor(g)} 320w, ${pre}${iconFor(g)} 512w" sizes="${sizes}"` : '';
+  return { DATA, slugify, iconFor, thumbFor, thumbAttrs, placeId, playUrl, html, EN: I18N.en, CATLABELS, FAQ };
 }

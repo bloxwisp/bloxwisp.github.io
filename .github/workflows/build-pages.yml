@@ -1,0 +1,51 @@
+# Keeps the generated pages in step with the game list: whenever index.html or the page tools change,
+# rebuild the home prerender, category pages, text pages, share images and sitemap.xml, and commit them back.
+# (A commit made with GITHUB_TOKEN does not start this workflow again.)
+name: Build pages and sitemap
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'tools/**'
+      - 'images/*.webp'
+      - 'images/*.png'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Icon thumbnails for new games
+        run: |
+          mkdir -p images/t
+          for f in images/*.webp images/da-hood.png; do
+            out="images/t/$(basename "${f%.*}").webp"
+            [ -f "$out" ] || ffmpeg -v error -y -i "$f" -vf "scale=320:320:flags=lanczos" -c:v libwebp -quality 80 -compression_level 6 "$out"
+          done
+      - name: Build pages, share images and sitemap
+        run: |
+          node tools/build-pages.mjs
+          node tools/build-share.mjs
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Rebuild generated pages and sitemap"
+          git push

@@ -19,6 +19,12 @@ const CATS = site.DATA.filter(c => COPY[c.cat]).map(c => ({ ...COPY[c.cat], cat:
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const firstSentence = d => { const m = d.match(/^.+?[.!?](\s|$)/); return (m ? m[0] : d).trim(); };
+/* search snippets: titles up to ~60 characters, descriptions 120-160 */
+const LEN_WARN = [];
+const checkLen = (path, title, desc) => {
+  if (title.length > 60) LEN_WARN.push(`${path}: title ${title.length} chars`);
+  if (desc.length < 120 || desc.length > 160) LEN_WARN.push(`${path}: description ${desc.length} chars`);
+};
 const write = (rel, html) => { const p = join(ROOT, rel); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, html, 'utf8'); };
 
 const UI = {
@@ -34,8 +40,10 @@ const UI = {
         onPage: 'בעמוד הזה', updated: 'עודכן לאחרונה', other: 'English' },
 };
 
-function head({ lang = 'en', title, desc, path, noindex = false, alt = null, extra = '', jsonld = null, gaming = false }) {
+function head({ lang = 'en', title, desc, path, noindex = false, alt = null, extra = '', jsonld = null, gaming = false,
+                ogImage = 'images/og-image.png', ogAlt = 'BloxWisp: hand-picked Roblox games' }) {
   const url = SITE + path;
+  const img = SITE + ogImage;
   return `<!DOCTYPE html>
 <html lang="${lang}" dir="${lang === 'he' ? 'rtl' : 'ltr'}"${gaming ? ' data-type="software"' : ''}>
 <head>
@@ -51,10 +59,17 @@ ${alt ? alt.map(a => `<link rel="alternate" hreflang="${a.lang}" href="${SITE + 
 <meta property="og:site_name" content="BloxWisp">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${SITE}images/og-image.png">
+<meta property="og:image" content="${img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(ogAlt)}">
 <meta property="og:url" content="${url}">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="${lang === 'he' ? 'he_IL' : 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${img}">
 <link href="/type/fonts.css" rel="stylesheet">
 <link href="/site.css?v=${CSS_V}" rel="stylesheet">
 <link href="/page.css?v=${CSS_V}" rel="stylesheet">
@@ -95,8 +110,9 @@ function footer(lang, path, current = null) {
   const t = UI[lang];
   const he = lang === 'he' ? 'he/' : '';
   const cur = f => path.endsWith(f) ? ' aria-current="page"' : '';
-  return `<footer class="closing closing--doc">
+  return `<footer class="closing closing--doc" aria-labelledby="foot-h">
   <div class="wrap">
+    <h2 class="vh" id="foot-h">${lang === 'he' ? 'קישורים באתר' : 'Site links'}</h2>
     <p class="close__word" aria-hidden="true">Blox<span>Wisp</span></p>
     <div class="closing__links">
       <div><p>${t.credit}</p></div>
@@ -132,7 +148,14 @@ ${s.html.trim().split('\n').map(l => '        ' + l.trim()).join('\n')}
   const otherLang = p.lang === 'he' ? 'en' : 'he';
   const otherPath = p.lang === 'he' ? p.file : 'he/' + p.file;
   const path = (p.lang === 'he' ? 'he/' : '') + p.file;
-  return head({ lang: p.lang, title: `${p.title} | BloxWisp`, desc: p.desc, path,
+  checkLen(path, `${p.title} | BloxWisp`, p.desc);
+  const jsonld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebPage', '@id': SITE + path, url: SITE + path, name: p.title, description: p.desc, inLanguage: p.lang,
+      dateModified: p.date, isPartOf: { '@id': SITE + '#website' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'BloxWisp', item: SITE },
+      { '@type': 'ListItem', position: 2, name: p.crumb, item: SITE + path } ] } ] };
+  return head({ lang: p.lang, title: `${p.title} | BloxWisp`, desc: p.desc, path, jsonld,
     alt: [{ lang: 'en', path: p.file }, { lang: 'he', path: 'he/' + p.file }] }) + '\n' + nav(p.lang) + `
 <main id="main" class="doc">
   <div class="wrap">
@@ -164,13 +187,15 @@ function categoryPage(c) {
   const path = `games/${c.slug}/`;
   const solo = c.games.filter(g => /solo|1\+/.test(g.with)).length;
   const withFriends = c.games.filter(g => !/^solo$|hardcore solo|chill solo/.test(g.with)).length;
-  const title = `${c.title} (${n} hand-picked) | BloxWisp`;
-  const desc = `${n} ${c.noun} on Roblox worth playing, each one played before it was added. ${c.lead.split('. ')[0].replace(/\.$/, '')}.`;
+  const base = `${c.title}: ${n} Picks`;
+  const title = (base + ' | BloxWisp').length <= 60 ? base + ' | BloxWisp' : base;   // keep the brand only when it fits
+  const desc = c.desc;
+  checkLen(path, title, desc);
 
   // hero wall: seven columns of the category's own icons, each column twice for a seamless loop
   const COLS = 7, PER = 5;
   const pool = []; for (let i = 0; pool.length < COLS * PER; i++) pool.push(c.games[i % n]);
-  const tile = (g, lazy) => `<span class="wall-tile"><img src="/${site.iconFor(g)}" alt="" width="180" height="180"${lazy ? ' loading="lazy"' : ''}></span>`;
+  const tile = (g, lazy) => `<span class="wall-tile"><img src="/${site.thumbFor(g)}" alt="" width="180" height="180"${lazy ? ' loading="lazy"' : ''}></span>`;
   let wall = '';
   for (let col = 0; col < COLS; col++) {
     const items = pool.filter((_, i) => i % COLS === col);
@@ -179,7 +204,7 @@ function categoryPage(c) {
 
   const cards = c.games.map(g => `
         <a class="card" href="${esc(site.playUrl(g))}" target="_blank" rel="noopener">
-          <div class="card-thumb"><img src="/${site.iconFor(g)}" alt="${esc(g.name)}" width="320" height="320" loading="lazy"></div>
+          <div class="card-thumb"><img ${site.thumbAttrs(g, '(max-width: 760px) 46vw, 300px', '/')} alt="${esc(g.name)}" width="320" height="320" loading="lazy"></div>
           <div class="card-body">
             <div class="card-top"><h3>${esc(g.name)}</h3></div>
             <p>${esc(firstSentence(g.desc))}</p>
@@ -188,10 +213,11 @@ function categoryPage(c) {
         </a>`).join('');
 
   const others = CATS.filter(o => o.slug !== c.slug).map(o => `
-        <a class="menu-card" href="/games/${o.slug}/"><span class="panel">${o.games.slice(0, 3).map(g => `<img src="/${site.iconFor(g)}" alt="" width="160" height="160" loading="lazy">`).join('')}</span><b>${esc(o.name)}</b><span>${o.games.length} games</span></a>`).join('');
+        <a class="menu-card" href="/games/${o.slug}/"><span class="panel">${o.games.slice(0, 3).map(g => `<img src="/${site.thumbFor(g)}" alt="" width="160" height="160" loading="lazy">`).join('')}</span><b>${esc(o.name)}</b><span>${o.games.length} games</span></a>`).join('');
 
   const jsonld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'CollectionPage', '@id': SITE + path, url: SITE + path, name: c.h1, description: desc, inLanguage: 'en',
+      primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}images/og/${c.slug}.jpg`, width: 1200, height: 630 },
       isPartOf: { '@id': SITE + '#website' }, mainEntity: { '@id': SITE + path + '#list' } },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'BloxWisp', item: SITE },
@@ -202,7 +228,7 @@ function categoryPage(c) {
   ] };
 
   const extra = `<script type="module" src="/kit/moments/moments.js"></script>\n`;
-  return head({ title, desc, path, jsonld, extra, gaming: true }) + '\n' + nav('en', '#list').replace('<body class="doc-page">', '<body class="cat-page">') + `
+  return head({ title, desc, path, jsonld, extra, gaming: true, ogImage: `images/og/${c.slug}.jpg`, ogAlt: `${c.h1}: ${n} hand-picked games on BloxWisp` }) + '\n' + nav('en', '#list').replace('<body class="doc-page">', '<body class="cat-page">') + `
 <main id="main">
   <section class="hero hero--cat" aria-labelledby="hero-h" data-enter>
     <div class="hero__bg" aria-hidden="true">${wall}</div>
@@ -282,7 +308,71 @@ function notFound() {
 ` + footer('en', '404.html');
 }
 
+/* ---------- home page: write the English render into index.html so crawlers get it without JavaScript.
+   The page's own script renders the same markup again on load (and in other languages). ---------- */
+function prerenderHome() {
+  const EN = site.EN;
+  const fs1 = d => { const m = String(d).match(/^.+?[.!?。！？](?=\s|$)/); return m ? m[0] : d; };
+  const label = sec => (site.CATLABELS[sec.cat] && site.CATLABELS[sec.cat].en) || sec.catLabel;
+  const total = site.DATA.reduce((a, s) => a + s.games.length, 0);
+  const CAT_PAGES = Object.fromEntries(CATS.map(c => [c.cat, c.slug]));
+
+  const stats = `
+    <div><p class="t-stat">${total}</p><p class="t-small">${EN.statGames}</p></div>
+    <div><p class="t-stat">${site.DATA.length}</p><p class="t-small">${EN.statCats}</p></div>
+    <div><p class="t-stat">100%</p><p class="t-small">${EN.statBrainrot}</p></div>
+  `;
+  const picks = site.DATA.slice(0, 5).map((sec, i) => ({ sec, g: sec.games[0] })).filter(p => p.g).map(({ sec, g }, i) => {
+    const icon = site.iconFor(g);
+    return `<button class="pick" type="button" data-cat="${sec.cat}" data-idx="0">
+      <span class="pick__art">${icon ? `<img ${site.thumbAttrs(g, '(max-width: 760px) 70vw, 240px')} alt="" width="320" height="320" loading="lazy">` : ''}<span class="pick-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span></span>
+      <span class="pick-body"><span class="pick-cat">${label(sec)}</span><b>${esc(g.name)}</b><span class="pick-desc">${esc(fs1(g.desc))}</span></span>
+    </button>`;
+  }).join('');
+  const sections = site.DATA.map((sec, si) => `<div class="section" data-cat="${sec.cat}">
+      <div class="cat-head">
+        <span class="section-num">${String(si + 1).padStart(2, '0')}</span>
+        <h3 class="cat-title">${label(sec)}</h3>
+        <span class="section-count mono">${sec.games.length} ${EN.games}</span>
+        ${CAT_PAGES[sec.cat] ? `<a class="cat-page-link" href="/games/${CAT_PAGES[sec.cat]}/">See the page →</a>` : ''}
+      </div>
+      <div class="grid">${sec.games.map((g, gi) => {
+        const icon = site.iconFor(g);
+        return `
+          <a class="card" href="${esc(site.playUrl(g))}" target="_blank" rel="noopener" style="--accent:#ffc93c" data-cat="${sec.cat}" data-idx="${gi}">
+            <div class="card-thumb${icon ? '' : ' no-img'}" data-game-slug="${site.slugify(g.name)}" data-cat="${sec.cat}" data-idx="${gi}">${icon ? `<img ${site.thumbAttrs(g, '(max-width: 760px) 46vw, 300px')} alt="${esc(g.name)}" width="320" height="320" loading="lazy" decoding="async">` : esc(g.name)}</div>
+            <div class="card-body">
+              <div class="card-top"><h3>${esc(g.name)}</h3></div>
+              <p>${esc(fs1(g.desc))}</p>
+              <div class="card-foot"><span class="tag mono">${label(sec)}</span><span class="best-with mono">${esc(g.with)}</span></div>
+            </div>
+          </a>`; }).join('')}
+      </div>
+    </div>`).join('\n');
+  const faq = site.FAQ.en.items.map(([q, a]) => `<div class="faq__item"><h3>${q}</h3><p>${a}</p></div>`).join('');
+
+  const all = site.DATA.flatMap(s => s.games);
+  const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', '@id': SITE + '#gamelist',
+    name: 'Actually good Roblox games, hand-picked', description: 'A hand-picked list of Roblox games worth playing.', url: SITE,
+    numberOfItems: all.length, itemListOrder: 'https://schema.org/ItemListUnordered',
+    itemListElement: all.map((g, i) => ({ '@type': 'ListItem', position: i + 1,
+      item: { '@type': 'VideoGame', name: g.name, description: g.desc, url: site.playUrl(g), applicationCategory: 'Game', gamePlatform: 'Roblox' } })) };
+  const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: site.FAQ.en.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) };
+  const schema = `<script type="application/ld+json" id="gamesSchema">${JSON.stringify(itemList)}</script>\n<script type="application/ld+json" id="faqSchema">${JSON.stringify(faqLd)}</script>`;
+
+  let html = readFileSync(join(ROOT, 'index.html'), 'utf8');
+  const fill = (name, body) => {
+    const re = new RegExp(`(<!--prerender:${name}-->)[\\s\\S]*?(<!--/prerender:${name}-->)`);
+    if (!re.test(html)) throw new Error('index.html is missing the prerender:' + name + ' markers');
+    html = html.replace(re, (_, a, b) => a + body + b);
+  };
+  fill('stats', stats); fill('picks', picks); fill('sections', sections); fill('faq', faq); fill('schema', schema);
+  writeFileSync(join(ROOT, 'index.html'), html, 'utf8');
+}
+
 /* ---------- build ---------- */
+prerenderHome();
 for (const p of TEXT_PAGES) write((p.lang === 'he' ? 'he/' : '') + p.file, textPage(p));
 write('404.html', notFound());
 for (const c of CATS) write(`games/${c.slug}/index.html`, categoryPage(c));
@@ -304,4 +394,4 @@ ${[
 </urlset>
 `);
 console.log(`built ${TEXT_PAGES.length} text pages, 404, ${CATS.length} category pages (${CATS.reduce((a, c) => a + c.games.length, 0)} games), sitemap`);
-console.log('home footer categories:\n' + catLinks());
+if (LEN_WARN.length) console.log('LENGTH WARNINGS:\n  ' + LEN_WARN.join('\n  ')); else console.log('titles and descriptions: all within length');
