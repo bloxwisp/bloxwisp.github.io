@@ -16,6 +16,24 @@ const site = loadSite();
 const COPY = JSON.parse(readFileSync(join(ROOT, 'tools/categories.json'), 'utf8'));
 const CATS = site.DATA.filter(c => COPY[c.cat]).map(c => ({ ...COPY[c.cat], cat: c.cat, games: c.games }));
 
+/* every game once, with its category; its own page lives at /game/<slug>/ */
+const CAT_LABEL = Object.fromEntries(site.DATA.map(s => [s.cat, (site.CATLABELS[s.cat] && site.CATLABELS[s.cat].en) || s.catLabel]));
+const GAMES = [];
+{ const seen = new Set();
+  for (const sec of site.DATA) for (const g of sec.games) {
+    const slug = site.slugify(g.name);
+    if (seen.has(slug)) continue;
+    seen.add(slug);
+    GAMES.push({ ...g, slug, cat: sec.cat, catLabel: CAT_LABEL[sec.cat], catPage: COPY[sec.cat] ? COPY[sec.cat].slug : null });
+  } }
+const gameUrl = g => `/game/${site.slugify(g.name)}/`;
+
+/* play-style lists (with friends, solo, 1v1), from each game's 'with' label */
+const STYLE_COPY = JSON.parse(readFileSync(join(ROOT, 'tools/play-styles.json'), 'utf8'));
+const STYLES = Object.entries(STYLE_COPY).filter(([k]) => !k.startsWith('_'))
+  .map(([k, s]) => ({ ...s, cat: k, games: GAMES.filter(g => new RegExp(s.match).test(g.with)) }));
+const LISTS = [...STYLES, ...CATS];
+
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const firstSentence = d => { const m = d.match(/^.+?[.!?](\s|$)/); return (m ? m[0] : d).trim(); };
@@ -41,7 +59,7 @@ const UI = {
 };
 
 function head({ lang = 'en', title, desc, path, noindex = false, alt = null, extra = '', jsonld = null, gaming = false,
-                ogImage = 'images/og/home.jpg', ogAlt = 'BloxWisp: skip the slop, play good Roblox games' }) {
+                ogImage = 'images/og/home.jpg', ogAlt = 'BloxWisp: skip the slop, play good Roblox games', ogSize = [1200, 630] }) {
   const url = SITE + path;
   const img = SITE + ogImage;
   return `<!DOCTYPE html>
@@ -60,13 +78,13 @@ ${alt ? alt.map(a => `<link rel="alternate" hreflang="${a.lang}" href="${SITE + 
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${img}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="${ogSize[0]}">
+<meta property="og:image:height" content="${ogSize[1]}">
 <meta property="og:image:alt" content="${esc(ogAlt)}">
 <meta property="og:url" content="${url}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="${lang === 'he' ? 'he_IL' : 'en_US'}">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="${ogSize[0] > ogSize[1] ? 'summary_large_image' : 'summary'}">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${img}">
@@ -103,7 +121,7 @@ function nav(lang, skipTo = '#main') {
 
 /* the category links every generated page and the home page share (home has a hand-copied version) */
 export function catLinks(current = null) {
-  return CATS.map(c => `<li><a href="/games/${c.slug}/"${c.slug === current ? ' aria-current="page"' : ''}>${esc(c.name)}</a></li>`).join('');
+  return LISTS.map(c => `<li><a href="/games/${c.slug}/"${c.slug === current ? ' aria-current="page"' : ''}>${esc(c.name)}</a></li>`).join('');
 }
 
 function footer(lang, path, current = null) {
@@ -181,7 +199,20 @@ ${secs}
 ` + footer(p.lang, path);
 }
 
-/* ---------- category pages ---------- */
+/* a game card on the generated pages: links to the game's own page */
+function gameCard(g) {
+  return `
+        <a class="card" href="${gameUrl(g)}">
+          <div class="card-thumb"><img ${site.thumbAttrs(g, '(max-width: 760px) 46vw, 300px', '/')} alt="${esc(g.name)}" width="320" height="320" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-top"><h3>${esc(g.name)}</h3></div>
+            <p>${esc(firstSentence(g.desc))}</p>
+            <div class="card-foot"><span class="best-with mono">${esc(g.with)}</span><span class="card-play mono">View →</span></div>
+          </div>
+        </a>`;
+}
+
+/* ---------- category and play-style pages ---------- */
 function categoryPage(c) {
   const n = c.games.length;
   const path = `games/${c.slug}/`;
@@ -202,17 +233,9 @@ function categoryPage(c) {
     wall += `<div class="wall-col" style="--t:${56 + col * 6}s">${items.map(g => tile(g, false)).join('')}${items.map(g => tile(g, true)).join('')}</div>`;
   }
 
-  const cards = c.games.map(g => `
-        <a class="card" href="${esc(site.playUrl(g))}" target="_blank" rel="noopener">
-          <div class="card-thumb"><img ${site.thumbAttrs(g, '(max-width: 760px) 46vw, 300px', '/')} alt="${esc(g.name)}" width="320" height="320" loading="lazy"></div>
-          <div class="card-body">
-            <div class="card-top"><h3>${esc(g.name)}</h3></div>
-            <p>${esc(firstSentence(g.desc))}</p>
-            <div class="card-foot"><span class="best-with mono">${esc(g.with)}</span><span class="card-play mono">Roblox ↗</span></div>
-          </div>
-        </a>`).join('');
+  const cards = c.games.map(g => gameCard(g)).join('');
 
-  const others = CATS.filter(o => o.slug !== c.slug).map(o => `
+  const others = LISTS.filter(o => o.slug !== c.slug).map(o => `
         <a class="menu-card" href="/games/${o.slug}/"><span class="panel">${o.games.slice(0, 3).map(g => `<img src="/${site.thumbFor(g)}" alt="" width="160" height="160" loading="lazy">`).join('')}</span><b>${esc(o.name)}</b><span>${o.games.length} games</span></a>`).join('');
 
   const jsonld = { '@context': 'https://schema.org', '@graph': [
@@ -224,7 +247,7 @@ function categoryPage(c) {
       { '@type': 'ListItem', position: 2, name: c.name, item: SITE + path } ] },
     { '@type': 'ItemList', '@id': SITE + path + '#list', name: c.h1, numberOfItems: n, itemListOrder: 'https://schema.org/ItemListUnordered',
       itemListElement: c.games.map((g, i) => ({ '@type': 'ListItem', position: i + 1,
-        item: { '@type': 'VideoGame', name: g.name, description: firstSentence(g.desc), url: site.playUrl(g), image: SITE + site.iconFor(g), gamePlatform: 'Roblox' } })) },
+        item: { '@type': 'VideoGame', name: g.name, description: firstSentence(g.desc), url: SITE + gameUrl(g).slice(1), sameAs: site.playUrl(g), image: SITE + site.iconFor(g), gamePlatform: 'Roblox' } })) },
   ] };
 
   const extra = `<script type="module" src="/kit/moments/moments.js"></script>\n`;
@@ -270,7 +293,7 @@ function categoryPage(c) {
   <section class="block cat-more" id="more" aria-labelledby="more-h">
     <div class="wrap">
       <div class="section-head section-head--split">
-        <h2 id="more-h">More categories</h2>
+        <h2 id="more-h">More lists</h2>
         <a class="btn btn--secondary" href="/#games">Browse all 320 games</a>
       </div>
       <div class="menu-cards cat-more__grid">${others}
@@ -287,6 +310,68 @@ document.querySelectorAll('.wall-pause').forEach(b => b.addEventListener('click'
 }));
 </script>
 ` + footer('en', path, c.slug);
+}
+
+/* ---------- one page per game: /game/<slug>/ ---------- */
+function gamePage(g) {
+  const path = `game/${g.slug}/`;
+  const cat = CATS.find(c => c.cat === g.cat);
+  const styles = STYLES.filter(s => s.games.some(x => x.slug === g.slug));
+  // the description, cut at a sentence so it stays under 160 characters
+  let desc = '';
+  for (const s of g.desc.match(/[^.!?]+[.!?]+(\s|$)/g) || [g.desc]) { if ((desc + s).trim().length > 160) break; desc += s; }
+  desc = (desc || g.desc.slice(0, 157) + '…').trim();
+  if (desc.length < 120) desc = `${desc} Hand-picked on BloxWisp: ${g.catLabel}, ${g.with}.`.slice(0, 160);
+  const base = `${g.name}: Roblox ${g.catLabel.split(' / ')[0]} Game`;
+  const title = (base + ' | BloxWisp').length <= 60 ? base + ' | BloxWisp' : base;
+  checkLen(path, title, desc);
+
+  // similar games: same category, those that share the play style first
+  const pool = (cat ? cat.games : GAMES.filter(x => x.cat === g.cat)).filter(x => site.slugify(x.name) !== g.slug);
+  const sameWith = pool.filter(x => x.with === g.with);
+  const similar = [...sameWith, ...pool.filter(x => x.with !== g.with)].slice(0, 8);
+  const mode = /1v1|group|friend|squad|crew|players|server|large/.test(g.with) ? (/solo|1\+/.test(g.with) ? ['SinglePlayer', 'MultiPlayer'] : ['MultiPlayer']) : ['SinglePlayer'];
+
+  const jsonld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'VideoGame', '@id': SITE + path + '#game', name: g.name, description: g.desc, url: SITE + path, sameAs: site.playUrl(g),
+      image: SITE + site.iconFor(g), genre: g.catLabel, gamePlatform: 'Roblox', playMode: mode, applicationCategory: 'Game' },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'BloxWisp', item: SITE },
+      ...(cat ? [{ '@type': 'ListItem', position: 2, name: cat.name, item: `${SITE}games/${cat.slug}/` }] : []),
+      { '@type': 'ListItem', position: cat ? 3 : 2, name: g.name, item: SITE + path } ] } ] };
+
+  return head({ title, desc, path, jsonld, gaming: true, ogImage: site.iconFor(g), ogAlt: `${g.name} on Roblox`, ogSize: [512, 512] }) + '\n'
+    + nav('en').replace('<body class="doc-page">', '<body class="game-page">') + `
+<main id="main" class="game">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li>${cat ? `<li><a href="/games/${cat.slug}/">${esc(cat.name)}</a></li>` : ''}<li aria-current="page">${esc(g.name)}</li></ol></nav>
+    <article class="game__main" data-enter>
+      <div class="game__art"><img src="/${site.iconFor(g)}" alt="${esc(g.name)}" width="512" height="512"></div>
+      <div class="game__text">
+        <p class="hero__eyebrow">${esc(g.catLabel)} · Roblox</p>
+        <h1>${esc(g.name)}</h1>
+        <p class="game__desc">${esc(g.desc)}</p>
+        <dl class="game__facts">
+          <div><dt>Best with</dt><dd>${esc(g.with)}</dd></div>
+          <div><dt>Category</dt><dd>${cat ? `<a href="/games/${cat.slug}/">${esc(g.catLabel)}</a>` : esc(g.catLabel)}</dd></div>
+          ${styles.length ? `<div><dt>Lists</dt><dd>${styles.map(s => `<a href="/games/${s.slug}/">${esc(s.name)}</a>`).join(', ')}</dd></div>` : ''}
+        </dl>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="${esc(site.playUrl(g))}" target="_blank" rel="noopener">Play ${esc(g.name)} on Roblox ↗</a>
+          ${cat ? `<a class="btn btn--secondary" href="/games/${cat.slug}/">More ${esc(cat.name.toLowerCase())} games</a>` : ''}
+        </div>
+      </div>
+    </article>
+  </div>
+  ${similar.length ? `<section class="block game__more" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="more-h">If you like ${esc(g.name)}, try these</h2></div>
+      <div class="grid">${similar.map(gameCard).join('')}
+      </div>
+    </div>
+  </section>` : ''}
+</main>
+` + footer('en', path);
 }
 
 /* ---------- 404 (served at any path, so every link is absolute) ---------- */
@@ -339,7 +424,7 @@ function prerenderHome() {
       <div class="grid">${sec.games.map((g, gi) => {
         const icon = site.iconFor(g);
         return `
-          <a class="card" href="${esc(site.playUrl(g))}" target="_blank" rel="noopener" style="--accent:#ffc93c" data-cat="${sec.cat}" data-idx="${gi}">
+          <a class="card" href="${gameUrl(g)}" style="--accent:#ffc93c" data-cat="${sec.cat}" data-idx="${gi}">
             <div class="card-thumb${icon ? '' : ' no-img'}" data-game-slug="${site.slugify(g.name)}" data-cat="${sec.cat}" data-idx="${gi}">${icon ? `<img ${site.thumbAttrs(g, '(max-width: 760px) 46vw, 300px')} alt="${esc(g.name)}" width="320" height="320" loading="lazy" decoding="async">` : esc(g.name)}</div>
             <div class="card-body">
               <div class="card-top"><h3>${esc(g.name)}</h3></div>
@@ -375,7 +460,8 @@ function prerenderHome() {
 prerenderHome();
 for (const p of TEXT_PAGES) write((p.lang === 'he' ? 'he/' : '') + p.file, textPage(p));
 write('404.html', notFound());
-for (const c of CATS) write(`games/${c.slug}/index.html`, categoryPage(c));
+for (const c of LISTS) write(`games/${c.slug}/index.html`, categoryPage(c));
+for (const g of GAMES) write(`game/${g.slug}/index.html`, gamePage(g));
 
 const url = (loc, lastmod, freq, pri, alts) => `  <url>
     <loc>${SITE + loc}</loc>
@@ -388,7 +474,8 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${[
   url('', TODAY, 'weekly', '1.0'),
-  ...CATS.map(c => url(`games/${c.slug}/`, TODAY, 'weekly', '0.8')),
+  ...LISTS.map(c => url(`games/${c.slug}/`, TODAY, 'weekly', '0.8')),
+  ...GAMES.map(g => url(`game/${g.slug}/`, TODAY, 'monthly', '0.6')),
   ...['privacy.html', 'terms.html', 'accessibility.html'].flatMap(f => [url(f, TODAY, 'yearly', '0.3', textAlts(f)), url('he/' + f, TODAY, 'yearly', '0.3', textAlts(f))]),
 ].join('\n')}
 </urlset>

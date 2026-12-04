@@ -143,6 +143,22 @@ h2 { font-size: var(--t-h2); line-height: 1.02; }
 .proof .t-stat { margin: 0; font: 500 var(--t-stat)/1 var(--font-display); font-stretch: var(--display-stretch); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .proof .t-small { margin: 10px 0 0; font-size: 15px; color: var(--muted); }
 
+/* today on TikTok: one row above the five picks */
+.today { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 24px; align-items: center; margin-bottom: 40px; padding: 20px 24px; background: var(--surface); border-radius: var(--r-lg); box-shadow: inset 3px 0 0 var(--accent); }
+.today[hidden] { display: none; }
+.today img { width: 96px; height: 96px; border-radius: var(--r-md); object-fit: cover; }
+.today__eyebrow { margin: 0 0 6px; font-size: 13px; color: var(--accent); }
+.today__name { margin: 0 0 4px; font: 500 24px/1.15 var(--font-display); font-stretch: var(--display-stretch); }
+.today__desc { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.today__actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 760px) {
+  .today { grid-template-columns: auto minmax(0, 1fr); padding: 16px; gap: 16px; }
+  .today img { width: 72px; height: 72px; }
+  .today__desc { display: none; }
+  .today__actions { grid-column: 1 / -1; }
+  .today__actions .btn { flex: 1 1 0; padding-inline: 12px; }
+}
+
 /* the list */
 .toolbar { display: grid; gap: 16px; margin-bottom: 16px; }
 .search { position: relative; max-width: 560px; }
@@ -235,6 +251,7 @@ a.card { text-decoration: none; color: var(--ink); }
 .modal-cta { display: flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 14px; border-radius: var(--r-btn); background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 16px; text-decoration: none; transition: transform .16s var(--ease); }
 .modal-cta:hover { transform: translateY(-2px); }
 .modal-cta:active { transform: scale(.98); }
+.modal-page { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 15px; color: var(--accent); }
 .modal-close { position: absolute; top: 14px; inset-inline-end: 14px; z-index: 2; width: 44px; height: 44px; border-radius: var(--r-sm); border: 1px solid var(--line-2); background: var(--bg); cursor: pointer; font-size: 16px; }
 
 /* full screen mode keeps only the list */

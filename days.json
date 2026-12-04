@@ -1,0 +1,117 @@
+{
+ "tiktok": "https://www.tiktok.com/@bloxwisp",
+ "days": [
+  {
+   "day": 1,
+   "date": "2026-11-27",
+   "time": "18:18",
+   "game": "Turbo Soccer",
+   "slug": "turbo-soccer"
+  },
+  {
+   "day": 2,
+   "date": "2026-11-29",
+   "time": "15:43",
+   "game": "Doodle World",
+   "slug": "doodle-world"
+  },
+  {
+   "day": 3,
+   "date": "2026-11-30",
+   "time": "17:00",
+   "game": "Word Bomb",
+   "slug": "word-bomb"
+  },
+  {
+   "day": 4,
+   "date": "2026-12-01",
+   "time": "17:00",
+   "game": "Tower Defense Simulator",
+   "slug": "tower-defense-simulator"
+  },
+  {
+   "day": 5,
+   "date": "2026-12-02",
+   "time": "17:00",
+   "game": "Daycare (Story)",
+   "slug": "daycare-story"
+  },
+  {
+   "day": 6,
+   "date": "2026-12-03",
+   "time": "17:00",
+   "game": "Wacky Wizards",
+   "slug": "wacky-wizards"
+  },
+  {
+   "day": 7,
+   "date": "2026-12-04",
+   "time": "17:00",
+   "game": "SQUID GAME",
+   "slug": "squid-game"
+  },
+  {
+   "day": 8,
+   "date": "2026-12-05",
+   "time": "17:00",
+   "game": "Airplane (Story)",
+   "slug": "airplane-story"
+  },
+  {
+   "day": 9,
+   "date": "2026-12-06",
+   "time": "17:00",
+   "game": "Natural Disaster Survival",
+   "slug": "natural-disaster-survival"
+  },
+  {
+   "day": 10,
+   "date": "2026-12-07",
+   "time": "17:00",
+   "game": "Dress To Impress",
+   "slug": "dress-to-impress"
+  },
+  {
+   "day": 11,
+   "date": "2026-12-08",
+   "time": "17:00",
+   "game": "Break In",
+   "slug": "break-in"
+  },
+  {
+   "day": 12,
+   "date": "2026-12-09",
+   "time": "17:00",
+   "game": "Build A Boat For Treasure",
+   "slug": "build-a-boat-for-treasure"
+  },
+  {
+   "day": 13,
+   "date": "2026-12-10",
+   "time": "17:00",
+   "game": "Murder Mystery 2",
+   "slug": "murder-mystery-2"
+  },
+  {
+   "day": 14,
+   "date": "2026-12-11",
+   "time": "17:00",
+   "game": "Epic Minigames",
+   "slug": "epic-minigames"
+  },
+  {
+   "day": 15,
+   "date": "2026-12-12",
+   "time": "17:00",
+   "game": "Theme Park Tycoon 2",
+   "slug": "theme-park-tycoon-2"
+  },
+  {
+   "day": 16,
+   "date": "2026-12-13",
+   "time": "17:00",
+   "game": "Answer or Die",
+   "slug": "answer-or-die"
+  }
+ ]
+}

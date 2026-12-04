@@ -42,6 +42,30 @@
 .closing--doc { padding-top: 0; }
 .closing--doc .close__word { margin-top: 72px; }
 
+/* ---------- game pages (game/<slug>/) ---------- */
+.game { padding-top: calc(var(--nav) + 48px); }
+.game > .wrap { padding-bottom: 72px; }
+.game__main { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center; }
+.game__art { aspect-ratio: 1; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+.game__art img { width: 100%; height: 100%; object-fit: cover; }
+.game h1 { font-size: var(--t-h1); line-height: 1.02; margin-bottom: 24px; }
+.game__desc { margin: 0 0 32px; font-size: var(--t-lead); line-height: 1.55; max-width: 56ch; }
+.game__facts { display: grid; gap: 0; margin: 0 0 36px; border-top: 1px solid var(--line); max-width: 560px; }
+.game__facts > div { display: flex; gap: 24px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.game__facts dt { flex: 0 0 110px; font: 500 13px/1.6 var(--font-mono); color: var(--muted); }
+.game__facts dd { margin: 0; font-size: 16px; }
+.game__facts a { color: var(--accent); text-underline-offset: 3px; }
+.game__more { min-height: 0; padding-top: 72px; border-top: 1px solid var(--line); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-enter].game__main > * { animation: enter-rise .8s var(--ease) both; }
+  [data-enter].game__main > :nth-child(2) { animation-delay: .08s; }
+}
+@media (max-width: 900px) {
+  .game { padding-top: calc(var(--nav) + 24px); }
+  .game__main { grid-template-columns: 1fr; gap: 28px; }
+  .game__art { max-width: 420px; }
+}
+
 /* 404 */
 .doc--404 { min-height: 100svh; display: grid; align-content: center; }
 .doc--404 .doc__head { border-bottom: 0; padding-bottom: 0; }

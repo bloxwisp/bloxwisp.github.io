@@ -1,0 +1,39 @@
+{
+  "_note": "Play-style pages (games/<slug>/), built from each game's 'with' label in index.html. 'match' is a regex tested against that label. Facts in the copy come only from the game list. Built by tools/build-pages.mjs.",
+  "friends": {
+    "slug": "with-friends",
+    "match": "group|friend|squad|crew|players|large",
+    "name": "With friends",
+    "noun": "games to play with friends",
+    "h1": "Roblox games to play with friends",
+    "title": "Roblox Games to Play With Friends",
+    "desc": "Roblox games that are better with friends, from co-op horror like Doors to heists, team shooters and party games. Every one was played before it was added.",
+    "lead": "Co-op horror, heists, team shooters and party games for a group. Every game here was played before it went on the list.",
+    "chooseTitle": "How big is your group?",
+    "choose": "Check the label on each card. Doors and Tower Defense Simulator take up to four players, squad shooters like Phantom Forces fill a whole team, and Teamwork Puzzles 2 needs at least two of you acting at once."
+  },
+  "solo": {
+    "slug": "solo",
+    "match": "solo|1\\+",
+    "name": "Solo",
+    "noun": "games you can play solo",
+    "h1": "The best solo Roblox games",
+    "title": "Best Solo Roblox Games",
+    "desc": "Roblox games you can play alone, from the Souls-like Deepwoken and the turn-based Block Tales to Theme Park Tycoon 2. Each one was played before it was added.",
+    "lead": "Games that work when nobody else is online: RPGs, survival horror, tycoons and parkour. Every game here was played before it went on the list.",
+    "chooseTitle": "Pick by how much time you have",
+    "choose": "Speed Run 4 is dozens of short time-trial levels. Theme Park Tycoon 2 lets you build at your own pace. Deepwoken can take everything from you when you die, so start there only if that sounds fun."
+  },
+  "duel": {
+    "slug": "1v1",
+    "match": "1v1",
+    "name": "1v1",
+    "noun": "1v1 games",
+    "h1": "The best 1v1 Roblox games",
+    "title": "Best 1v1 Roblox Games",
+    "desc": "Roblox games built for one on one, from fighters like The Strongest Battlegrounds to Funky Friday rhythm battles and Puzzle Duels. Each one was played first.",
+    "lead": "One opponent and nobody else to blame: fighting, sword duels, rhythm battles and puzzle races. Every game here was played before it went on the list.",
+    "chooseTitle": "Fists, notes or brains",
+    "choose": "Untitled Boxing Game and The Strongest Battlegrounds are about reading your opponent and landing the combo. In Funky Friday two players trade note charts over a track. Puzzle Duels is a race to solve the same puzzle first."
+  }
+}

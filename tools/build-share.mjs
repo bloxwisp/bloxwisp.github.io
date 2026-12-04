@@ -53,6 +53,16 @@ for (let round = 0; mixed.length < 40; round++) for (const sec of site.DATA) if 
 const total = site.DATA.reduce((a, s) => a + s.games.length, 0);
 render('home', mixed, 'Skip the <em>slop.</em><br>Play good Roblox games.', `${total} hand-picked games · ${site.DATA.length} categories`, 790);
 
+// play-style lists (tools/play-styles.json): the games whose 'with' label matches
+const STYLES = JSON.parse(readFileSync(join(ROOT, 'tools/play-styles.json'), 'utf8'));
+const allGames = [...new Map(site.DATA.flatMap(s => s.games).map(g => [g.name, g])).values()];
+for (const [k, s] of Object.entries(STYLES)) {
+  if (k.startsWith('_')) continue;
+  const games = allGames.filter(g => new RegExp(s.match).test(g.with));
+  const tiles = []; for (let i = 0; tiles.length < 40; i++) tiles.push(games[i % games.length]);
+  render(s.slug, tiles, s.h1, `${games.length} hand-picked games`);
+}
+
 for (const sec of site.DATA) {
   const c = COPY[sec.cat];
   if (!c) continue;
