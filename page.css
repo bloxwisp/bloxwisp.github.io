@@ -55,6 +55,10 @@
 .game__facts dt { flex: 0 0 110px; font: 500 13px/1.6 var(--font-mono); color: var(--muted); }
 .game__facts dd { margin: 0; font-size: 16px; }
 .game__facts a { color: var(--accent); text-underline-offset: 3px; }
+.game__stats { margin-top: 56px; }
+.game__stats .proof { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 0; }
+.game__stats-note { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+@media (max-width: 760px) { .game__stats .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; } }
 .game__more { min-height: 0; padding-top: 72px; border-top: 1px solid var(--line); }
 @media (prefers-reduced-motion: no-preference) {
   [data-enter].game__main > * { animation: enter-rise .8s var(--ease) both; }

@@ -4,7 +4,7 @@
 //   games/<slug>/index.html                                  (one page per category, data from index.html)
 //   sitemap.xml
 // Run:  node tools/build-pages.mjs      (index.html stays hand-written; re-run after changing the game list)
-import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { loadSite, ROOT } from './site-data.mjs';
 import { TEXT_PAGES } from './text-pages.mjs';
@@ -312,6 +312,37 @@ document.querySelectorAll('.wall-pause').forEach(b => b.addEventListener('click'
 ` + footer('en', path, c.slug);
 }
 
+/* real numbers from Roblox's public API (tools/roblox-stats.mjs, refreshed weekly) */
+const STATS_FILE = join(ROOT, 'tools/roblox-stats.json');
+const STATS = existsSync(STATS_FILE) ? JSON.parse(readFileSync(STATS_FILE, 'utf8')) : { games: {} };
+const compact = n => n == null ? null : n >= 1e9 ? (n / 1e9).toFixed(n >= 1e10 ? 0 : 1).replace(/\.0$/, '') + 'B'
+  : n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M'
+  : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n);
+const niceDate = iso => iso ? new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }) : null;
+function statsBlock(g) {
+  const s = STATS.games[g.slug];
+  if (!s) return '';
+  const likes = s.up != null && s.down != null && s.up + s.down > 0 ? Math.round(100 * s.up / (s.up + s.down)) + '%' : null;
+  const items = [
+    [compact(s.playing), 'playing when checked'],
+    [compact(s.visits), 'visits'],
+    [likes, 'of votes are likes'],
+    [s.updated ? new Date(s.updated + 'T12:00:00Z').toLocaleDateString('en-US', s.updated.slice(0, 4) === s.checked.slice(0, 4)
+      ? { month: 'short', day: 'numeric', timeZone: 'UTC' } : { month: 'short', year: 'numeric', timeZone: 'UTC' }) : null, 'last game update'],
+  ].filter(([v]) => v != null);
+  const extra = [
+    s.maxPlayers ? `Servers hold up to ${s.maxPlayers} players` : null,
+    s.favorites ? `${compact(s.favorites)} favorites` : null,
+    s.created ? `on Roblox since ${niceDate(s.created)}` : null,
+  ].filter(Boolean).join(' · ');
+  return `
+    <section class="game__stats" aria-labelledby="stats-h">
+      <h2 id="stats-h" class="vh">${esc(g.name)} on Roblox in numbers</h2>
+      <div class="proof">${items.map(([v, l]) => `<div><p class="t-stat">${esc(v)}</p><p class="t-small">${l}</p></div>`).join('')}</div>
+      <p class="game__stats-note">${esc(extra)}${extra ? '. ' : ''}Numbers from Roblox, checked ${esc(niceDate(s.checked))}.</p>
+    </section>`;
+}
+
 /* ---------- one page per game: /game/<slug>/ ---------- */
 function gamePage(g) {
   const path = `game/${g.slug}/`;
@@ -362,6 +393,7 @@ function gamePage(g) {
         </div>
       </div>
     </article>
+    ${statsBlock(g)}
   </div>
   ${similar.length ? `<section class="block game__more" aria-labelledby="more-h">
     <div class="wrap">
